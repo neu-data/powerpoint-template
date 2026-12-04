@@ -1,14 +1,14 @@
-# Builds the Neudata PowerPoint template (.potx) with a real slide master and layouts,
+# Builds the Chisqor PowerPoint template (.potx) with a real slide master and layouts,
 # plus an example deck showing every layout.
 # Requires Microsoft PowerPoint (Windows) and Python 3.
 # Run:  powershell -ExecutionPolicy Bypass -File build-template.ps1
 
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$logo = Join-Path $here "neudata-logo.png"
-$outPotx = Join-Path $here "Neudata-Template.potx"
-$outPptx = Join-Path $here "Neudata-Template-example.pptx"
-$LOGO_RATIO = 750 / 520            # width / height of neudata-logo.png
+$logo = Join-Path $here "chisqor-logo.png"
+$outPotx = Join-Path $here "Chisqor-Template.potx"
+$outPptx = Join-Path $here "Chisqor-Template-example.pptx"
+$LOGO_RATIO = 750 / 520            # width / height of chisqor-logo.png
 
 function RGB([string]$hex) {
   $r = [Convert]::ToInt32($hex.Substring(0, 2), 16)
@@ -19,7 +19,7 @@ function RGB([string]$hex) {
 
 $TEAL = RGB "0D7377"; $BLUE = RGB "0070C0"; $GREY = RGB "8A99A3"; $INK = RGB "1A1A1A"; $WHITE = RGB "FFFFFF"
 $HEAD = "Century Gothic"; $BODY = "Century Gothic"; $FOOT = "Verdana"
-$TAGLINE = "Neudata  |  #ClearDataClearImpact"
+$TAGLINE = "Chisqor  |  #ClearDataClearImpact"
 
 # Placeholder type ids
 $PH_TITLE = 1; $PH_BODY = 2; $PH_CTITLE = 3; $PH_SUBTITLE = 4; $PH_OBJECT = 7
@@ -57,7 +57,7 @@ function AddLogo($container, $left, $top, $height, $name) {
   $p = $container.Shapes.AddPicture($logo, 0, -1, $left, $top, $height * $LOGO_RATIO, $height); $p.Name = $name; return $p
 }
 function AddTagline($container) {
-  $t = $container.Shapes.AddTextbox(1, 280, 505, 400, 24); $t.Name = "Neudata footer"
+  $t = $container.Shapes.AddTextbox(1, 280, 505, 400, 24); $t.Name = "Chisqor footer"
   $r = $t.TextFrame.TextRange; $r.Text = $TAGLINE
   $r.Font.Name = $FOOT; $r.Font.Size = 11; $r.Font.Color.RGB = $TEAL; $r.ParagraphFormat.Alignment = 2
 }
@@ -77,7 +77,7 @@ function ContentChrome($layout) {
   $t = Ph $layout @($PH_TITLE); if ($t) { Place $t 30 18 900 58; StyleTitle $t 30 }
   $n = Ph $layout @($PH_SLIDENUM); if ($n) { StyleSlideNumber $n }
   $rule = $layout.Shapes.AddLine(28, 82, 932, 82); $rule.Line.ForeColor.RGB = $TEAL; $rule.Line.Weight = 1.25; $rule.Name = "Title rule"
-  AddLogo $layout 12 494 40 "Neudata logo" | Out-Null
+  AddLogo $layout 12 494 40 "Chisqor logo" | Out-Null
   AddTagline $layout
 }
 function StyleBody($shape) {
@@ -108,7 +108,7 @@ $s = Ph $ts @($PH_SUBTITLE); Place $s 180 232 600 90
 $r = $s.TextFrame.TextRange; $r.Font.Size = 20; $r.Font.Color.RGB = $INK; $r.ParagraphFormat.Alignment = 2
 $d = Ph $ts @($PH_DATE)
 if ($d) { Place $d 640 438 280 30; $r = $d.TextFrame.TextRange; $r.Font.Name = $BODY; $r.Font.Size = 14; $r.Font.Bold = -1; $r.Font.Color.RGB = $INK; $r.ParagraphFormat.Alignment = 3 }
-AddLogo $ts 40 345 165 "Neudata logo large" | Out-Null
+AddLogo $ts 40 345 165 "Chisqor logo large" | Out-Null
 
 # Section Header: logo, vertical teal rule, section title and number
 $sh = Layout "Section Header"
@@ -118,7 +118,7 @@ $t = Ph $sh @($PH_TITLE); Place $t 390 185 540 85; StyleTitle $t 40
 $b = Ph $sh @($PH_BODY); Place $b 390 275 540 45
 $r = $b.TextFrame.TextRange; $r.Font.Size = 18; $r.Font.Color.RGB = $GREY; $r.ParagraphFormat.Bullet.Visible = 0
 $n = Ph $sh @($PH_SLIDENUM); if ($n) { StyleSlideNumber $n }
-AddLogo $sh 60 190 140 "Neudata logo" | Out-Null
+AddLogo $sh 60 190 140 "Chisqor logo" | Out-Null
 $vr = $sh.Shapes.AddLine(360, 175, 360, 345); $vr.Line.ForeColor.RGB = $TEAL; $vr.Line.Weight = 2; $vr.Name = "Section rule"
 AddTagline $sh
 
@@ -133,7 +133,7 @@ if ($cols.Count -ge 2) { Place $cols[0] 34 100 436 370; Place $cols[1] 490 100 4
 $to = Layout "Title Only"; ContentChrome $to
 $bl = Layout "Blank"; RemovePlaceholders $bl @($PH_DATE, $PH_FOOTER)
 $n = Ph $bl @($PH_SLIDENUM); if ($n) { StyleSlideNumber $n }
-AddLogo $bl 12 494 40 "Neudata logo" | Out-Null; AddTagline $bl
+AddLogo $bl 12 494 40 "Chisqor logo" | Out-Null; AddTagline $bl
 
 # Title and Notes: title plus a blue note line (as in the original template)
 $nl = $master.CustomLayouts.Add($tc.Index + 1); $nl.Name = "Title and Notes"
@@ -147,18 +147,18 @@ $cl = $master.CustomLayouts.Add($master.CustomLayouts.Count + 1); $cl.Name = "Cl
 RemovePlaceholders $cl @($PH_TITLE, $PH_DATE, $PH_FOOTER)
 $cl.DisplayMasterShapes = 0
 $n = Ph $cl @($PH_SLIDENUM); if ($n) { StyleSlideNumber $n }
-AddLogo $cl (480 - 190 * $LOGO_RATIO / 2) 25 190 "Neudata logo large" | Out-Null   # centred
+AddLogo $cl (480 - 190 * $LOGO_RATIO / 2) 25 190 "Chisqor logo large" | Out-Null   # centred
 $ch = $cl.Shapes.AddTextbox(1, 150, 232, 700, 30); $ch.Name = "Copyright heading"
-$r = $ch.TextFrame.TextRange; $r.Text = ("Copyright " + [char]0x00A9 + " Neudata, " + (Get-Date).Year)
+$r = $ch.TextFrame.TextRange; $r.Text = ("Copyright " + [char]0x00A9 + " Chisqor, " + (Get-Date).Year)
 $r.Font.Name = $HEAD; $r.Font.Size = 20; $r.Font.Bold = -1; $r.Font.Color.RGB = $BLUE
 $q1 = [string][char]0x201C; $q2 = [string][char]0x201D
 $legal = ("All property rights and copyright are reserved.`r`r" +
-  "This presentation contains proprietary data, information, and materials developed by Neudata for dedicated use only " +
+  "This presentation contains proprietary data, information, and materials developed by Chisqor for dedicated use only " +
   "and may not be communicated, copied, reproduced, distributed, published, or cited, in whole or in part, without the " +
-  "prior written consent of Neudata. Where explicit written permission has been granted, appropriate attribution must be " +
-  "included, followed by " + $q1 + "by courtesy of Neudata" + $q2 + ".`r`r" +
+  "prior written consent of Chisqor. Where explicit written permission has been granted, appropriate attribution must be " +
+  "included, followed by " + $q1 + "by courtesy of Chisqor" + $q2 + ".`r`r" +
   "Any unauthorized use or infringement of these materials may give rise to legal action and claims for damages, without " +
-  "prejudice to any other rights of Neudata, including rights relating to patents, trademarks, or other forms of " +
+  "prejudice to any other rights of Chisqor, including rights relating to patents, trademarks, or other forms of " +
   "intellectual property protection.")
 $cb = $cl.Shapes.AddTextbox(1, 150, 268, 700, 215); $cb.Name = "Copyright notice"
 $cb.TextFrame.WordWrap = -1

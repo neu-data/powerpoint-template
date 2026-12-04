@@ -1,4 +1,4 @@
-"""Write the Neudata theme (colours + fonts) into .pptx / .potx files
+"""Write the Chisqor theme (colours + fonts) into .pptx / .potx files
 and reset character spacing to normal.
 
 Usage: python set-theme.py file1.potx [file2.pptx ...]
@@ -9,7 +9,7 @@ import sys
 import tempfile
 import zipfile
 
-THEME_NAME = "Neudata"
+THEME_NAME = "Chisqor"
 COLORS = {
     "dk1": "000000", "lt1": "FFFFFF", "dk2": "04242F", "lt2": "EAF2F5",
     "accent1": "0D7377", "accent2": "0070C0", "accent3": "055F56",

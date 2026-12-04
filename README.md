@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/neu-data/.github/main/assets/banner.svg" alt="Neudata Consulting Ltd" width="100%" />
+<img src="https://raw.githubusercontent.com/neu-data/.github/main/assets/banner.svg" alt="Chisqor Consulting Ltd" width="100%" />
 
-# Neudata PowerPoint template
+# Chisqor PowerPoint template
 
-**The Neudata slide master and layouts as a reusable PowerPoint template (`.potx`).**
+**The Chisqor slide master and layouts as a reusable PowerPoint template (`.potx`).**
 
 ![PowerPoint](https://img.shields.io/badge/PowerPoint-.potx-055F56?style=flat&logo=microsoftpowerpoint&logoColor=white)
-![Neudata](https://img.shields.io/badge/Neudata-brand-04242F?style=flat)
+![Chisqor](https://img.shields.io/badge/Chisqor-brand-04242F?style=flat)
 
 </div>
 
@@ -19,16 +19,16 @@
 
 ## Download
 
-- **[Neudata-Template.potx](Neudata-Template.potx)** — the template
-- [Neudata-Template-example.pptx](Neudata-Template-example.pptx) — one example slide per layout
+- **[Chisqor-Template.potx](Chisqor-Template.potx)** — the template
+- [Chisqor-Template-example.pptx](Chisqor-Template-example.pptx) — one example slide per layout
 
 ## Install so it appears under *File → New*
 
-1. Download `Neudata-Template.potx`.
+1. Download `Chisqor-Template.potx`.
 2. Save it to your personal templates folder:
    - **Windows:** `Documents\Custom Office Templates`
    - **Mac:** `~/Library/Group Containers/UBF8T346G9.Office/User Content/Templates`
-3. In PowerPoint: **File → New → Personal** (or *Custom*) → **Neudata-Template**.
+3. In PowerPoint: **File → New → Personal** (or *Custom*) → **Chisqor-Template**.
 
 Or simply double-click the `.potx` to start a new presentation from it.
 
@@ -45,16 +45,16 @@ To restyle an existing deck: **Design → Themes → Browse for Themes…** → 
 | **Two Content** | Side-by-side columns |
 | **Title Only** | Charts, tables, diagrams |
 | **Blank** | Full-bleed visuals (logo, footer and number kept) |
-| **Closing – Copyright** | Final slide with the Neudata copyright notice |
+| **Closing – Copyright** | Final slide with the Chisqor copyright notice |
 
-Every content layout carries the small logo, the `Neudata | #ClearDataClearImpact` footer and the slide number, so they never need to be copied by hand. Insert slide numbers with **Insert → Slide Number** if they are switched off.
+Every content layout carries the small logo, the `Chisqor | #ClearDataClearImpact` footer and the slide number, so they never need to be copied by hand. Insert slide numbers with **Insert → Slide Number** if they are switched off.
 
 ## Theme
 
-- **Colours** (Design → Variants → Colors → *Neudata*): teal `#0D7377`, blue `#0070C0`, deep teal `#055F56`, logo blue `#0B376C`, light teal `#5FA39B`, grey `#8A99A3`; navy `#04242F` and mist `#EAF2F5` as dark/light 2
+- **Colours** (Design → Variants → Colors → *Chisqor*): teal `#0D7377`, blue `#0070C0`, deep teal `#055F56`, logo blue `#0B376C`, light teal `#5FA39B`, grey `#8A99A3`; navy `#04242F` and mist `#EAF2F5` as dark/light 2
 - **Fonts:** Century Gothic (headings and body), Verdana (footer)
 
-Charts and tables inserted in PowerPoint pick up the Neudata colours automatically.
+Charts and tables inserted in PowerPoint pick up the Chisqor colours automatically.
 
 ## Rebuilding
 
@@ -68,7 +68,7 @@ powershell -ExecutionPolicy Bypass -File build-template.ps1
 
 <div align="center">
 
-**Neudata Consulting Ltd** · *Insight. Impact. Innovation.*
-[www.neu-data.com](https://www.neu-data.com) · [contact@neu-data.com](mailto:contact@neu-data.com)
+**Chisqor Consulting Ltd** · *Insight. Impact. Innovation.*
+[chisqor.com](https://chisqor.com) · [info@chisqor.com](mailto:info@chisqor.com)
 
 </div>
